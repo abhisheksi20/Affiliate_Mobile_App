@@ -28,6 +28,9 @@ export function statusLabel(status: string) {
     PAID: "Paid",
     REJECTED: "Rejected",
     PROCESSING: "Processing",
+    ACTIVE: "Active",
+    INACTIVE: "Inactive",
+    DRAFT: "Draft",
   };
   return labels[status] || status;
 }

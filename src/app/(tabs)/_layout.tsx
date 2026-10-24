@@ -37,6 +37,13 @@ export default function TabsLayout() {
         options={{ title: "Home", tabBarIcon: tabIcon("home-outline", "home") }}
       />
       <Tabs.Screen
+        name="campaigns"
+        options={{
+          title: "Campaigns",
+          tabBarIcon: tabIcon("megaphone-outline", "megaphone"),
+        }}
+      />
+      <Tabs.Screen
         name="referrals"
         options={{
           title: "Referrals",
