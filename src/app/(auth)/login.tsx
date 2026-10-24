@@ -1,3 +1,4 @@
+import { PasswordInput } from "@/components/password-input";
 import { api, ApiRequestError, type AuthResponse } from "@/lib/api";
 import { saveSession } from "@/lib/session";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -89,6 +90,7 @@ export default function LoginScreen() {
               autoComplete="email"
               keyboardType="email-address"
               maxLength={254}
+              placeholderTextColor="#8a8a8a"
               style={styles.input}
               value={field.value}
               onChangeText={field.onChange}
@@ -101,11 +103,9 @@ export default function LoginScreen() {
           control={form.control}
           name="password"
           render={({ field }) => (
-            <TextInput
-              secureTextEntry
+            <PasswordInput
               autoComplete="password"
               maxLength={72}
-              style={styles.input}
               value={field.value}
               onChangeText={field.onChange}
             />
@@ -169,6 +169,7 @@ const styles = StyleSheet.create({
     borderColor: "#ddd",
     borderRadius: 10,
     padding: 12,
+    color: "#111",
   },
   button: {
     backgroundColor: "#111",

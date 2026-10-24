@@ -1,3 +1,4 @@
+import { PasswordInput } from "@/components/password-input";
 import { api, ApiRequestError, type AuthResponse } from "@/lib/api";
 import { saveSession } from "@/lib/session";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -163,17 +164,26 @@ function Field({
       <Controller
         control={control}
         name={name}
-        render={({ field }) => (
-          <TextInput
-            style={styles.input}
-            value={field.value || ""}
-            onChangeText={field.onChange}
-            secureTextEntry={secure}
-            autoCapitalize={name === "name" ? "words" : "none"}
-            keyboardType={keyboardType || "default"}
-            maxLength={maxLength}
-          />
-        )}
+        render={({ field }) =>
+          secure ? (
+            <PasswordInput
+              autoCapitalize="none"
+              maxLength={maxLength}
+              value={field.value || ""}
+              onChangeText={field.onChange}
+            />
+          ) : (
+            <TextInput
+              style={styles.input}
+              value={field.value || ""}
+              onChangeText={field.onChange}
+              autoCapitalize={name === "name" ? "words" : "none"}
+              keyboardType={keyboardType || "default"}
+              maxLength={maxLength}
+              placeholderTextColor="#8a8a8a"
+            />
+          )
+        }
       />
       {error ? <Text style={styles.error}>{error}</Text> : null}
     </View>
@@ -192,6 +202,7 @@ const styles = StyleSheet.create({
     borderColor: "#ddd",
     borderRadius: 10,
     padding: 12,
+    color: "#111",
   },
   button: {
     backgroundColor: "#111",

@@ -167,6 +167,7 @@ const styles = StyleSheet.create({
     borderColor: "#ddd",
     borderRadius: 10,
     padding: 12,
+    color: "#111",
   },
   button: {
     backgroundColor: "#111",

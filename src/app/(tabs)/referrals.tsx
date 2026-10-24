@@ -4,6 +4,7 @@ import { formatDate, formatMinor } from "@/lib/format";
 import * as Clipboard from "expo-clipboard";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
 import {
   FlatList,
   Pressable,
@@ -72,26 +73,40 @@ export default function ReferralsScreen() {
             </>
           ) : (
             <>
-              <Text style={styles.code}>{info?.referralCode || "-"}</Text>
-              <Text style={styles.url}>{info?.referralUrl}</Text>
+              <View style={styles.codeRow}>
+                <Text style={styles.code}>{info?.referralCode || "-"}</Text>
+                <Pressable
+                  accessibilityLabel="Copy referral code"
+                  onPress={async () => {
+                    if (!info) return;
+                    await Clipboard.setStringAsync(info.referralCode);
+                    setMessage("Code copied");
+                  }}
+                >
+                  <Ionicons name="copy-outline" size={22} color="#111" />
+                </Pressable>
+              </View>
+              <View style={styles.codeRow}>
+                <Text style={styles.url}>{info?.referralUrl}</Text>
+                <Pressable
+                  accessibilityLabel="Copy referral link"
+                  onPress={async () => {
+                    if (!info) return;
+                    await Clipboard.setStringAsync(info.referralUrl);
+                    setMessage("Link copied");
+                  }}
+                >
+                  <Ionicons name="copy-outline" size={20} color="#111" />
+                </Pressable>
+              </View>
             </>
           )}
           <View style={styles.row}>
             <Pressable
-              style={styles.button}
-              onPress={async () => {
-                if (info) {
-                  await Clipboard.setStringAsync(info.referralUrl);
-                  setMessage("Link copied");
-                }
-              }}
-            >
-              <Text style={styles.buttonText}>Copy link</Text>
-            </Pressable>
-            <Pressable
               style={styles.buttonSecondary}
               onPress={() => info && Share.share({ message: info.referralUrl })}
             >
+              <Ionicons name="share-outline" size={18} color="#111" />
               <Text>Share</Text>
             </Pressable>
           </View>
@@ -123,17 +138,14 @@ export default function ReferralsScreen() {
 const styles = StyleSheet.create({
   list: { padding: 16, gap: 10 },
   header: { gap: 8, marginBottom: 8 },
-  code: { fontSize: 28, fontWeight: "700" },
-  url: { color: "#444" },
+  codeRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  code: { fontSize: 28, fontWeight: "700", color: "#111" },
+  url: { color: "#444", flex: 1 },
   row: { flexDirection: "row", gap: 8 },
-  button: {
-    backgroundColor: "#111",
-    borderRadius: 10,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-  },
-  buttonText: { color: "#fff", fontWeight: "700" },
   buttonSecondary: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
     borderWidth: 1,
     borderColor: "#ccc",
     borderRadius: 10,
