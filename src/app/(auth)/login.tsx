@@ -104,6 +104,7 @@ export default function LoginScreen() {
           name="password"
           render={({ field }) => (
             <PasswordInput
+              allowCopy={false}
               autoComplete="password"
               maxLength={72}
               value={field.value}

@@ -9,7 +9,12 @@ import {
   type TextInputProps,
 } from "react-native";
 
-export function PasswordInput({ value, style, ...props }: TextInputProps) {
+export function PasswordInput({
+  value,
+  style,
+  allowCopy = true,
+  ...props
+}: TextInputProps & { allowCopy?: boolean }) {
   const [visible, setVisible] = useState(false);
 
   return (
@@ -32,15 +37,17 @@ export function PasswordInput({ value, style, ...props }: TextInputProps) {
           color="#111"
         />
       </Pressable>
-      <Pressable
-        accessibilityLabel="Copy password"
-        onPress={() => {
-          void Clipboard.setStringAsync(String(value ?? ""));
-        }}
-        style={styles.icon}
-      >
-        <Ionicons name="copy-outline" size={18} color="#111" />
-      </Pressable>
+      {allowCopy ? (
+        <Pressable
+          accessibilityLabel="Copy password"
+          onPress={() => {
+            void Clipboard.setStringAsync(String(value ?? ""));
+          }}
+          style={styles.icon}
+        >
+          <Ionicons name="copy-outline" size={18} color="#111" />
+        </Pressable>
+      ) : null}
     </View>
   );
 }

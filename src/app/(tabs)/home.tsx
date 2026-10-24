@@ -13,7 +13,6 @@ import {
 
 type Summary = {
   currency: string;
-  referralCode: string;
   referralCount: number;
   pendingAmountMinor: number;
   approvedAmountMinor: number;
@@ -64,7 +63,6 @@ export default function HomeScreen() {
       <Text style={styles.heading}>Your earnings</Text>
       {loading && !summary ? (
         <View style={styles.grid}>
-          <SkeletonBlock style={styles.skeletonCode} />
           {Array.from({ length: 4 }, (_, index) => (
             <SkeletonBlock key={index} style={styles.skeletonCard} />
           ))}
@@ -73,7 +71,6 @@ export default function HomeScreen() {
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {summary ? (
         <>
-          <Text style={styles.code}>Code {summary.referralCode}</Text>
           <View style={styles.grid}>
             <Card label="Referrals" value={String(summary.referralCount)} />
             <Card
@@ -107,9 +104,7 @@ function Card({ label, value }: { label: string; value: string }) {
 const styles = StyleSheet.create({
   screen: { padding: 16, gap: 12 },
   heading: { fontSize: 24, fontWeight: "700" },
-  code: { fontSize: 16, fontWeight: "600" },
   grid: { gap: 10 },
-  skeletonCode: { height: 18, width: "45%" },
   skeletonCard: { height: 78, width: "100%", borderRadius: 12 },
   card: {
     backgroundColor: "#fff",

@@ -34,7 +34,6 @@ type MeResponse = {
 export default function ProfileScreen() {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
   const [message, setMessage] = useState("");
   const [ready, setReady] = useState(false);
   const form = useForm<Values>({
@@ -46,7 +45,6 @@ export default function ProfileScreen() {
     api<MeResponse>("/api/v1/auth/me")
       .then((data) => {
         setEmail(data.user.email);
-        setCode(data.affiliate?.referralCode || "");
         form.reset({
           name: data.user.name,
           payoutLabel: data.affiliate?.payoutLabel || "",
@@ -86,7 +84,6 @@ export default function ProfileScreen() {
 
   return (
     <View style={styles.screen}>
-      <Text style={styles.code}>Code {code || "-"}</Text>
       <Text style={styles.meta}>{email}</Text>
       <Text style={styles.label}>Name</Text>
       <Controller
@@ -159,7 +156,6 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, padding: 16, gap: 8 },
-  code: { fontSize: 22, fontWeight: "700" },
   label: { marginTop: 8, fontWeight: "600" },
   input: {
     backgroundColor: "#fff",

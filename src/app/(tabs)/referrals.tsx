@@ -1,21 +1,16 @@
-import { CardSkeletonList, SkeletonBlock } from "@/components/skeleton";
+import { CardSkeletonList } from "@/components/skeleton";
 import { api } from "@/lib/api";
 import { formatDate, formatMinor } from "@/lib/format";
-import * as Clipboard from "expo-clipboard";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Ionicons } from "@expo/vector-icons";
 import {
   FlatList,
-  Pressable,
   RefreshControl,
-  Share,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 
-type ReferralInfo = { referralCode: string; referralUrl: string };
 type Referral = {
   id: string;
   externalOrderId: string;
@@ -25,7 +20,6 @@ type Referral = {
 };
 
 export default function ReferralsScreen() {
-  const [info, setInfo] = useState<ReferralInfo | null>(null);
   const [rows, setRows] = useState<Referral[]>([]);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
@@ -33,12 +27,7 @@ export default function ReferralsScreen() {
 
   const load = useCallback(async () => {
     try {
-      const [code, list] = await Promise.all([
-        api<ReferralInfo>("/api/v1/me/referral"),
-        api<Referral[]>("/api/v1/me/referrals?limit=50"),
-      ]);
-      setInfo(code);
-      setRows(list);
+      setRows(await api<Referral[]>("/api/v1/me/referrals?limit=50"));
     } finally {
       setLoading(false);
     }
@@ -66,52 +55,8 @@ export default function ReferralsScreen() {
       }
       ListHeaderComponent={
         <View style={styles.header}>
-          {loading && !info ? (
-            <>
-              <SkeletonBlock style={{ height: 28, width: "50%" }} />
-              <SkeletonBlock style={{ height: 14, width: "90%" }} />
-            </>
-          ) : (
-            <>
-              <View style={styles.codeRow}>
-                <Text style={styles.code}>{info?.referralCode || "-"}</Text>
-                <Pressable
-                  accessibilityLabel="Copy referral code"
-                  onPress={async () => {
-                    if (!info) return;
-                    await Clipboard.setStringAsync(info.referralCode);
-                    setMessage("Code copied");
-                  }}
-                >
-                  <Ionicons name="copy-outline" size={22} color="#111" />
-                </Pressable>
-              </View>
-              <View style={styles.codeRow}>
-                <Text style={styles.url}>{info?.referralUrl}</Text>
-                <Pressable
-                  accessibilityLabel="Copy referral link"
-                  onPress={async () => {
-                    if (!info) return;
-                    await Clipboard.setStringAsync(info.referralUrl);
-                    setMessage("Link copied");
-                  }}
-                >
-                  <Ionicons name="copy-outline" size={20} color="#111" />
-                </Pressable>
-              </View>
-            </>
-          )}
-          <View style={styles.row}>
-            <Pressable
-              style={styles.buttonSecondary}
-              onPress={() => info && Share.share({ message: info.referralUrl })}
-            >
-              <Ionicons name="share-outline" size={18} color="#111" />
-              <Text>Share</Text>
-            </Pressable>
-          </View>
-          {message ? <Text>{message}</Text> : null}
           <Text style={styles.section}>Conversions</Text>
+          {message ? <Text>{message}</Text> : null}
         </View>
       }
       ListEmptyComponent={
@@ -138,21 +83,7 @@ export default function ReferralsScreen() {
 const styles = StyleSheet.create({
   list: { padding: 16, gap: 10 },
   header: { gap: 8, marginBottom: 8 },
-  codeRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-  code: { fontSize: 28, fontWeight: "700", color: "#111" },
-  url: { color: "#444", flex: 1 },
-  row: { flexDirection: "row", gap: 8 },
-  buttonSecondary: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 10,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-  },
-  section: { marginTop: 12, fontSize: 18, fontWeight: "700" },
+  section: { fontSize: 18, fontWeight: "700" },
   card: {
     backgroundColor: "#fff",
     borderRadius: 12,
