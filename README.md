@@ -1,56 +1,38 @@
-# Welcome to your Expo app 👋
+# Affiliate mobile app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native app for affiliates. They register, receive a referral code, and read their commissions and simulated payouts. Staff work happens in the dashboard.
 
-## Get started
+## Setup
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+1. Start the backend.
+2. Copy `.env.example` to `.env`.
+3. Set `EXPO_PUBLIC_API_BASE_URL`.
+   - Android emulator: `http://10.0.2.2:4000`
+   - A physical phone on the same network: `http://<your-computer-lan-ip>:4000`
+   - The hosted API, once it is on Render: `https://<your-service>.onrender.com`
+4. Install and start:
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+`localhost` inside the emulator is the phone, not your computer.
 
-### Other setup steps
+Seeded affiliate: `affiliate@demo.test` with password `DemoPass123!` and code `DEMO1001`.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## This version
 
-## Learn more
+- Register and sign in, with tokens in Expo SecureStore
+- Home totals
+- Referral code, copy, and share
+- Commission and payout history
+- Profile name, payout label, and sign out
 
-To learn more about developing your project with Expo, look at the following resources:
+The copied link opens the dashboard checkout page at `/r/[code]`. That page records a simulated purchase and a pending commission.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The APK build comes after the API URL for the demo is final.
 
-## Join the community
+## Note on Node
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This Expo SDK expects a newer Node.js than 20.14. If `npx expo start` fails on the engine check, use Node.js 22.
